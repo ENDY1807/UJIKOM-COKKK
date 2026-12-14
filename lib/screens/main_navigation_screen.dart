@@ -15,7 +15,6 @@ import 'subscription/subscription_screen.dart';
 import 'profile/profile_screen.dart';
 import 'profile/settings_screen.dart';
 import 'events/event_management_screen.dart';
-import '../widgets/app_logo.dart';
 
 class NavDestinationItem {
   final String label;
@@ -211,11 +210,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         screen: SubscriptionScreen(db: widget.db),
       ));
       list.add(NavDestinationItem(
-        label: context.t('Event & Update', 'Events & Update'),
-        icon: Icons.celebration_rounded,
-        screen: EventManagementScreen(db: widget.db),
-      ));
-      list.add(NavDestinationItem(
         label: context.t('Profil', 'Profile'),
         icon: Icons.person_outline_rounded,
         screen: ProfileScreen(
@@ -296,8 +290,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     ));
 
     list.add(NavDestinationItem(
-      label: context.t('Event & Update', 'Events & Update'),
-      icon: Icons.celebration_rounded,
+      label: context.t('Update Aplikasi', 'App Update'),
+      icon: Icons.system_update_rounded,
       screen: EventManagementScreen(db: widget.db),
     ));
 
@@ -390,10 +384,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                       ),
                     ],
                   ),
-                  child: AppLogo(
-                    db: widget.db,
-                    size: 32,
-                    borderRadius: 8,
+                  child: Image.asset(
+                    'assets/images/Rasantara Cloche App Icon.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (c, e, s) => const Icon(Icons.restaurant_rounded, color: Color(0xFFEA580C), size: 18),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -653,10 +647,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                       ),
                     ],
                   ),
-                  child: AppLogo(
-                    db: widget.db,
-                    size: 46,
-                    borderRadius: 12,
+                  child: Image.asset(
+                    'assets/images/Rasantara Cloche App Icon.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (c, e, s) => const Icon(Icons.restaurant_rounded, color: Color(0xFFEA580C), size: 26),
                   ),
                 ),
                 const SizedBox(width: 14),

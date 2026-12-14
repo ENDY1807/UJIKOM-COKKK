@@ -108,15 +108,12 @@ class _KasirRestoranAppState extends State<KasirRestoranApp> with WidgetsBinding
         : (_db.appThemeMode == 'light' ? ThemeMode.light : ThemeMode.system);
     final locale = Locale(_db.appLanguage);
 
-    final lightTheme = AppTheme.buildLightTheme(primary: _db.activePrimaryColor);
-    final darkTheme = AppTheme.buildDarkTheme(primary: _db.activePrimaryColor);
-
     if (_showSplash) {
       return MaterialApp(
         title: 'Rasantara',
         debugShowCheckedModeBanner: false,
-        theme: lightTheme,
-        darkTheme: darkTheme,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
         themeMode: themeMode,
         locale: locale,
         home: SplashScreen(
@@ -133,8 +130,8 @@ class _KasirRestoranAppState extends State<KasirRestoranApp> with WidgetsBinding
       navigatorKey: _navigatorKey,
       title: 'Rasantara',
       debugShowCheckedModeBanner: false,
-      theme: lightTheme,
-      darkTheme: darkTheme,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
       locale: locale,
       home: _db.currentUser == null

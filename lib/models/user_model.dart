@@ -28,9 +28,6 @@ enum UserRole {
   bool get canViewOrderHistory => this != UserRole.pelanggan;
   bool get canManageSubscriptions =>
       this == UserRole.administrator || this == UserRole.owner;
-  bool get canManageEventTheme => this == UserRole.administrator;
-  bool get canManageEventDiscounts =>
-      this == UserRole.administrator || this == UserRole.owner;
 }
 
 enum AuthProvider { local, google, both }

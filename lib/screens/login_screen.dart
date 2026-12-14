@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/user_model.dart';
 import '../services/database_service.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_logo.dart';
 import 'auth/google_onboarding_dialog.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -285,10 +284,19 @@ class _LoginScreenState extends State<LoginScreen>
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         // Logo Aplikasi Rasantara
-                        AppLogo(
-                          db: widget.db,
-                          size: 104,
-                          borderRadius: 22,
+                        SizedBox(
+                          width: 104,
+                          height: 104,
+                          child: Image.asset(
+                            'assets/images/Rasantara Cloche App Icon.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(
+                              Icons.restaurant_rounded,
+                              color: Colors.white,
+                              size: 56,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: 24),
 
@@ -370,10 +378,18 @@ class _LoginScreenState extends State<LoginScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Clean App Brand Icon
-                AppLogo(
-                  db: widget.db,
-                  size: 80,
-                  borderRadius: 18,
+                SizedBox(
+                  width: 80,
+                  height: 80,
+                  child: Image.asset(
+                    'assets/images/Rasantara Cloche App Icon.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.restaurant_rounded,
+                      color: AppTheme.orangePrimary,
+                      size: 44,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
 

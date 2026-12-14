@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/database_service.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   final DatabaseService db;
@@ -132,10 +131,20 @@ class _SplashScreenState extends State<SplashScreen>
 
                       ScaleTransition(
                         scale: _scaleAnimation,
-                        child: AppLogo(
-                          db: widget.db,
-                          size: 112,
-                          borderRadius: 24,
+                        child: SizedBox(
+                          width: 112,
+                          height: 112,
+                          child: Image.asset(
+                            'assets/images/Rasantara Cloche App Icon.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) => const Center(
+                              child: Icon(
+                                Icons.restaurant_rounded,
+                                size: 54,
+                                color: AppTheme.orangePrimary,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
 
