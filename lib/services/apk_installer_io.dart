@@ -6,20 +6,46 @@ import 'package:url_launcher/url_launcher.dart';
 
 class ApkInstallerPlatform {
   static const _channel = MethodChannel('com.example.kasir_restoran/app_updater');
+  static const int compiledBuildNumber = int.fromEnvironment('APP_BUILD_NUMBER', defaultValue: 0);
 
   static bool get isAndroid => Platform.isAndroid;
 
+  static String get devicePlatformKey {
+    if (Platform.isAndroid) return 'android';
+    if (Platform.isWindows) return 'windows';
+    if (Platform.isMacOS) return 'macos';
+    if (Platform.isIOS) return 'ios';
+    return 'linux';
+  }
+
+  static String get devicePlatformLabel {
+    if (Platform.isAndroid) return 'Android';
+    if (Platform.isWindows) return 'Windows';
+    if (Platform.isMacOS) return 'macOS';
+    if (Platform.isIOS) return 'iOS';
+    return 'Linux';
+  }
+
   static Future<Map<String, dynamic>> getAppVersion() async {
-    if (!Platform.isAndroid) {
-      return {'versionName': '1.0.0', 'versionCode': 1};
+    if (Platform.isAndroid) {
+      try {
+        final res = await _channel.invokeMapMethod<String, dynamic>('getAppVersion');
+        if (res != null) {
+          final nativeCode = int.tryParse((res['versionCode'] ?? 1).toString()) ?? 1;
+          final effectiveCode = compiledBuildNumber > nativeCode ? compiledBuildNumber : nativeCode;
+          return {
+            'versionName': (res['versionName'] ?? '1.0.0').toString(),
+            'versionCode': effectiveCode,
+          };
+        }
+      } catch (e) {
+        debugPrint('[ApkInstaller] getAppVersion error: $e');
+      }
     }
-    try {
-      final res = await _channel.invokeMapMethod<String, dynamic>('getAppVersion');
-      if (res != null) return res;
-    } catch (e) {
-      debugPrint('[ApkInstaller] getAppVersion error: $e');
-    }
-    return {'versionName': '1.0.0', 'versionCode': 1};
+    return {
+      'versionName': compiledBuildNumber > 0 ? '1.0.$compiledBuildNumber' : '1.0.0',
+      'versionCode': compiledBuildNumber > 0 ? compiledBuildNumber : 1,
+    };
   }
 
   static Future<String> downloadAndInstallApk({
@@ -29,6 +55,7 @@ class ApkInstallerPlatform {
     if (!Platform.isAndroid) {
       final uri = Uri.parse(url);
       await launchUrl(uri, mode: LaunchMode.externalApplication);
+      onProgress(1.0);
       return 'OPENED_EXTERNAL';
     }
 

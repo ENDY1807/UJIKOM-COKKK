@@ -1,10 +1,17 @@
 import 'package:url_launcher/url_launcher.dart';
 
 class ApkInstallerPlatform {
+  static const int compiledBuildNumber = int.fromEnvironment('APP_BUILD_NUMBER', defaultValue: 0);
+
   static bool get isAndroid => false;
+  static String get devicePlatformKey => 'web';
+  static String get devicePlatformLabel => 'Web Browser';
 
   static Future<Map<String, dynamic>> getAppVersion() async {
-    return {'versionName': '1.0.0', 'versionCode': 1};
+    return {
+      'versionName': compiledBuildNumber > 0 ? '1.0.$compiledBuildNumber' : '1.0.0',
+      'versionCode': compiledBuildNumber > 0 ? compiledBuildNumber : 1,
+    };
   }
 
   static Future<String> downloadAndInstallApk({

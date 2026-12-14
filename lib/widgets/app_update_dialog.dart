@@ -7,12 +7,14 @@ class AppUpdateDialog extends StatefulWidget {
   final AppReleaseModel release;
   final String currentVersionName;
   final int currentVersionCode;
+  final String platformLabel;
 
   const AppUpdateDialog({
     super.key,
     required this.release,
     required this.currentVersionName,
     required this.currentVersionCode,
+    required this.platformLabel,
   });
 
   static Future<void> show(
@@ -27,6 +29,7 @@ class AppUpdateDialog extends StatefulWidget {
         release: result.latestRelease!,
         currentVersionName: result.currentVersionName,
         currentVersionCode: result.currentVersionCode,
+        platformLabel: result.platformLabel,
       ),
     );
   }
@@ -109,7 +112,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  'v${widget.currentVersionName} (${widget.currentVersionCode}) → v${widget.release.versionName} (${widget.release.versionCode})',
+                  '${widget.platformLabel} • v${widget.currentVersionName} (${widget.currentVersionCode}) → v${widget.release.versionName} (${widget.release.versionCode})',
                   style: TextStyle(fontSize: 12, color: context.textSecondary),
                 ),
               ],

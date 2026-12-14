@@ -43,7 +43,7 @@ jobs:
       - name: Build Android APK
         run: |
           set +e
-          flutter build apk --release --no-tree-shake-icons --android-skip-build-dependency-validation --verbose 2>&1 | tee build.log
+          flutter build apk --release --build-number=${{ github.run_number }} --dart-define=APP_BUILD_NUMBER=${{ github.run_number }} --no-tree-shake-icons --android-skip-build-dependency-validation --verbose 2>&1 | tee build.log
           STATUS=${PIPESTATUS[0]}
           if [ $STATUS -ne 0 ]; then
             echo "## Android Build Failed" >> $GITHUB_STEP_SUMMARY
@@ -115,7 +115,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Windows executable
-        run: flutter build windows --release
+        run: flutter build windows --release --build-number=${{ github.run_number }} --dart-define=APP_BUILD_NUMBER=${{ github.run_number }}
 
       - name: Package Windows Bundle into ZIP
         shell: pwsh
@@ -148,7 +148,7 @@ jobs:
         run: flutter pub get
 
       - name: Build macOS App
-        run: flutter build macos --release
+        run: flutter build macos --release --build-number=${{ github.run_number }} --dart-define=APP_BUILD_NUMBER=${{ github.run_number }}
 
       - name: Package macOS App into ZIP
         run: |
@@ -187,6 +187,24 @@ jobs:
         with:
           name: Rasantara-macOS-Release
           path: release-files/
+
+      - name: Generate version.json manifest
+        run: |
+          mkdir -p release-files
+          cat <<EOF > release-files/version.json
+          {
+            "versionName": "1.0.${{ github.run_number }}",
+            "versionCode": ${{ github.run_number }},
+            "commitSha": "${{ github.sha }}",
+            "publishedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "releaseNotes": "Build otomatis #${{ github.run_number }} dari GitHub Actions.",
+            "assets": {
+              "android": "https://github.com/${{ github.repository }}/releases/download/latest/Rasantara-Kasir-Restoran.apk",
+              "windows": "https://github.com/${{ github.repository }}/releases/download/latest/Rasantara-Windows.zip",
+              "macos": "https://github.com/${{ github.repository }}/releases/download/latest/Rasantara-macOS.zip"
+            }
+          }
+          EOF
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
