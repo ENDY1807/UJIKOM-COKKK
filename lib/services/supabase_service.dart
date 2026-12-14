@@ -8,6 +8,8 @@ import '../models/order_model.dart';
 import '../models/transaction_model.dart';
 import '../models/payment_method_model.dart';
 import '../models/user_address_model.dart';
+import '../models/app_event_model.dart';
+import '../models/app_release_model.dart';
 import 'supabase_config.dart';
 
 /// Service untuk mengelola interaksi langsung dengan Supabase PostgreSQL & Auth.
@@ -1152,6 +1154,103 @@ class SupabaseService {
         debugPrint('[SupabaseService] setPrimaryUserAddress error: $e');
         return false;
       }
+    }
+  }
+
+  // ============================================================
+  // EVENT TEMA DINAMIS & IN-APP RELEASE
+  // ============================================================
+
+  Future<List<AppEventModel>> fetchAppEvents() async {
+    if (!isInitialized) return [];
+    try {
+      final rows = await client
+          .from('tb_app_events')
+          .select()
+          .order('id', ascending: true);
+      return (rows as List)
+          .map((e) => AppEventModel.fromMap(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    } catch (e) {
+      debugPrint('[SupabaseService] fetchAppEvents error: $e');
+      return [];
+    }
+  }
+
+  Future<bool> saveAppEvent(AppEventModel event) async {
+    if (!isInitialized) return false;
+    try {
+      final data = event.toMap();
+      data['updated_at'] = DateTime.now().toIso8601String();
+      await client.from('tb_app_events').upsert(data);
+      return true;
+    } catch (e) {
+      debugPrint('[SupabaseService] saveAppEvent error: $e');
+      return false;
+    }
+  }
+
+  Future<bool> setActiveAppEvent(String? eventId) async {
+    if (!isInitialized) return false;
+    try {
+      await client.from('tb_app_events').update({'is_active': false}).neq('id', '');
+      if (eventId != null && eventId.isNotEmpty && eventId != 'default') {
+        await client
+            .from('tb_app_events')
+            .update({
+              'is_active': true,
+              'updated_at': DateTime.now().toIso8601String(),
+            })
+            .eq('id', eventId);
+      }
+      return true;
+    } catch (e) {
+      debugPrint('[SupabaseService] setActiveAppEvent error: $e');
+      return false;
+    }
+  }
+
+  Future<AppReleaseModel?> fetchLatestAppRelease() async {
+    if (!isInitialized) return null;
+    try {
+      final row = await client
+          .from('tb_app_releases')
+          .select()
+          .order('version_code', ascending: false)
+          .limit(1)
+          .maybeSingle();
+      if (row == null) return null;
+      return AppReleaseModel.fromMap(Map<String, dynamic>.from(row));
+    } catch (e) {
+      debugPrint('[SupabaseService] fetchLatestAppRelease error: $e');
+      return null;
+    }
+  }
+
+  Future<List<AppReleaseModel>> fetchAppReleases() async {
+    if (!isInitialized) return [];
+    try {
+      final rows = await client
+          .from('tb_app_releases')
+          .select()
+          .order('version_code', ascending: false);
+      return (rows as List)
+          .map((e) => AppReleaseModel.fromMap(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    } catch (e) {
+      debugPrint('[SupabaseService] fetchAppReleases error: $e');
+      return [];
+    }
+  }
+
+  Future<bool> publishAppRelease(AppReleaseModel release) async {
+    if (!isInitialized) return false;
+    try {
+      await client.from('tb_app_releases').insert(release.toMap());
+      return true;
+    } catch (e) {
+      debugPrint('[SupabaseService] publishAppRelease error: $e');
+      return false;
     }
   }
 }

@@ -8,6 +8,7 @@ import '../../models/user_model.dart';
 import '../../services/database_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/analytics_charts.dart';
+import '../../widgets/app_logo.dart';
 import '../../widgets/order_tracker_sheet.dart';
 import '../../widgets/table_qr_scanner_dialog.dart';
 
@@ -95,6 +96,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (widget.db.activeEvent != null) ...[
+                _buildActiveEventBanner(),
+                const SizedBox(height: 16),
+              ],
               // ── TAMPILAN KHUSUS PELANGGAN ──
               if (role == UserRole.pelanggan) ...[
                 _buildPelangganHeroQrCard(),
@@ -134,6 +139,110 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildActiveEventBanner() {
+    final ev = widget.db.activeEvent;
+    if (ev == null) return const SizedBox.shrink();
+
+    final discountLabel = ev.hasDiscount
+        ? (ev.discountType.key == 'percent'
+            ? 'Diskon ${ev.discountValue}%'
+            : 'Potongan ${_currencyFmt.format(ev.discountValue)}')
+        : null;
+    final minOrderLabel = ev.minOrder > 0
+        ? 'Min. ${_currencyFmt.format(ev.minOrder)}'
+        : 'Tanpa min. belanja';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: ev.primaryColor,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: ev.accentColor.withValues(alpha: 0.4),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          AppLogo(
+            db: widget.db,
+            size: 52,
+            borderRadius: 12,
+            showEventBadge: false,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      AppLogo.eventIconFor(ev.themeKey),
+                      color: Colors.white,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        ev.bannerTitle.isNotEmpty ? ev.bannerTitle : ev.name,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                if (ev.bannerSubtitle.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    ev.bannerSubtitle,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.92),
+                      fontSize: 12,
+                      height: 1.3,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+                if (discountLabel != null) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          '$discountLabel • $minOrderLabel',
+                          style: TextStyle(
+                            color: ev.primaryColor,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

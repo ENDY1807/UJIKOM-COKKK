@@ -38,14 +38,17 @@ class AppTheme {
   // Luxury Amber-Orange Accent
   static const Color orangeAccent = Color(0xFFFF6B2B);
 
-  static ThemeData get lightTheme {
+  static ThemeData get lightTheme => buildLightTheme();
+
+  static ThemeData buildLightTheme({Color primary = orangePrimary}) {
+    final lightContainer = Color.lerp(primary, white, 0.88) ?? orangeLight;
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.light(
-        primary: orangePrimary,
+        primary: primary,
         onPrimary: white,
-        primaryContainer: orangeLight,
-        onPrimaryContainer: orangePrimary,
+        primaryContainer: lightContainer,
+        onPrimaryContainer: primary,
         surface: surfaceCard,
         onSurface: textDark,
         error: statusRed,
@@ -76,7 +79,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: orangePrimary,
+          backgroundColor: primary,
           foregroundColor: white,
           minimumSize: const Size(88, 46), // Touch target >= 44px (R-03)
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -118,7 +121,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: orangePrimary, width: 1.5),
+          borderSide: BorderSide(color: primary, width: 1.5),
         ),
         labelStyle: const TextStyle(color: textMuted, fontSize: 14),
         hintStyle: const TextStyle(color: textMuted, fontSize: 14),
@@ -145,15 +148,19 @@ class AppTheme {
     );
   }
 
-  static ThemeData get darkTheme {
+  static ThemeData get darkTheme => buildDarkTheme();
+
+  static ThemeData buildDarkTheme({Color primary = orangePrimary}) {
+    final darkContainer = Color.lerp(primary, darkBg, 0.72) ?? const Color(0xFF431407);
+    final onDarkContainer = Color.lerp(primary, white, 0.8) ?? const Color(0xFFFFEDD5);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      colorScheme: const ColorScheme.dark(
-        primary: orangePrimary,
+      colorScheme: ColorScheme.dark(
+        primary: primary,
         onPrimary: white,
-        primaryContainer: Color(0xFF431407),
-        onPrimaryContainer: Color(0xFFFFEDD5),
+        primaryContainer: darkContainer,
+        onPrimaryContainer: onDarkContainer,
         surface: darkSurface,
         onSurface: darkTextPrimary,
         error: statusRed,
@@ -215,7 +222,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: orangePrimary,
+          backgroundColor: primary,
           foregroundColor: white,
           minimumSize: const Size(88, 46),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),

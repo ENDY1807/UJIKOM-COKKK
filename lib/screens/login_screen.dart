@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/user_model.dart';
 import '../services/database_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_logo.dart';
 import 'auth/google_onboarding_dialog.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -284,19 +285,10 @@ class _LoginScreenState extends State<LoginScreen>
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         // Logo Aplikasi Rasantara
-                        SizedBox(
-                          width: 104,
-                          height: 104,
-                          child: Image.asset(
-                            'assets/images/Rasantara Cloche App Icon.png',
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) =>
-                                const Icon(
-                              Icons.restaurant_rounded,
-                              color: Colors.white,
-                              size: 56,
-                            ),
-                          ),
+                        AppLogo(
+                          db: widget.db,
+                          size: 104,
+                          borderRadius: 22,
                         ),
                         const SizedBox(height: 24),
 
@@ -378,18 +370,10 @@ class _LoginScreenState extends State<LoginScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Clean App Brand Icon
-                SizedBox(
-                  width: 80,
-                  height: 80,
-                  child: Image.asset(
-                    'assets/images/Rasantara Cloche App Icon.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.restaurant_rounded,
-                      color: AppTheme.orangePrimary,
-                      size: 44,
-                    ),
-                  ),
+                AppLogo(
+                  db: widget.db,
+                  size: 80,
+                  borderRadius: 18,
                 ),
                 const SizedBox(height: 16),
 

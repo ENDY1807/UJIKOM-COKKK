@@ -5,10 +5,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_navigation_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/app_update_service.dart';
 import 'services/database_service.dart';
 import 'services/supabase_config.dart';
 import 'services/supabase_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_update_dialog.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,8 +38,10 @@ class KasirRestoranApp extends StatefulWidget {
 
 class _KasirRestoranAppState extends State<KasirRestoranApp> with WidgetsBindingObserver {
   late final DatabaseService _db;
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   StreamSubscription<AuthState>? _authSub;
   bool _showSplash = true;
+  bool _checkedStartupUpdate = false;
 
   @override
   void initState() {
@@ -104,26 +108,33 @@ class _KasirRestoranAppState extends State<KasirRestoranApp> with WidgetsBinding
         : (_db.appThemeMode == 'light' ? ThemeMode.light : ThemeMode.system);
     final locale = Locale(_db.appLanguage);
 
+    final lightTheme = AppTheme.buildLightTheme(primary: _db.activePrimaryColor);
+    final darkTheme = AppTheme.buildDarkTheme(primary: _db.activePrimaryColor);
+
     if (_showSplash) {
       return MaterialApp(
         title: 'Rasantara',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
+        theme: lightTheme,
+        darkTheme: darkTheme,
         themeMode: themeMode,
         locale: locale,
         home: SplashScreen(
           db: _db,
-          onFinish: () => setState(() => _showSplash = false),
+          onFinish: () {
+            setState(() => _showSplash = false);
+            _checkAppUpdateOnStartup();
+          },
         ),
       );
     }
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: 'Rasantara',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: lightTheme,
+      darkTheme: darkTheme,
       themeMode: themeMode,
       locale: locale,
       home: _db.currentUser == null
@@ -137,5 +148,21 @@ class _KasirRestoranAppState extends State<KasirRestoranApp> with WidgetsBinding
               onLogout: () => setState(() {}),
             ),
     );
+  }
+
+  Future<void> _checkAppUpdateOnStartup() async {
+    if (_checkedStartupUpdate) return;
+    _checkedStartupUpdate = true;
+    try {
+      final result = await AppUpdateService.checkForUpdate();
+      if (!result.hasUpdate) return;
+      await Future.delayed(const Duration(milliseconds: 500));
+      final ctx = _navigatorKey.currentContext;
+      if (ctx != null && ctx.mounted) {
+        await AppUpdateDialog.show(ctx, result: result);
+      }
+    } catch (e) {
+      debugPrint('[KasirRestoranApp] Startup update check error: $e');
+    }
   }
 }

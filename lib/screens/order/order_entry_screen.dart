@@ -121,11 +121,13 @@ class _OrderEntryScreenState extends State<OrderEntryScreen> {
     return (_cartTotalHarga * (percent / 100.0)).round();
   }
 
+  int get _diskonEventAmount => widget.db.calculateEventDiscount(_cartTotalHarga);
+
   int get _cartTotalHarga => _cart.values.fold(0, (sum, i) => sum + i.subtotal);
   int get _cartTotalItems => _cart.values.fold(0, (sum, i) => sum + i.jumlah);
 
   int get _grandTotal {
-    final net = _cartTotalHarga - _diskonMemberAmount;
+    final net = _cartTotalHarga - _diskonMemberAmount - _diskonEventAmount;
     return net > 0 ? net : 0;
   }
 
@@ -1994,6 +1996,26 @@ class _OrderEntryScreenState extends State<OrderEntryScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text('- ${_currencyFmt.format(_diskonMemberAmount)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF16A34A))),
+                  ],
+                ),
+              ],
+              if (_diskonEventAmount > 0 && widget.db.activeEvent != null) ...[
+                const SizedBox(height: 4),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Diskon ${widget.db.activeEvent!.name}:',
+                        style: TextStyle(fontSize: 13, color: widget.db.activePrimaryColor, fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '- ${_currencyFmt.format(_diskonEventAmount)}',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: widget.db.activePrimaryColor),
+                    ),
                   ],
                 ),
               ],

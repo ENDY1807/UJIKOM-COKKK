@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_model.dart';
 import '../models/menu_model.dart';
@@ -9,8 +9,9 @@ import '../models/order_model.dart';
 import '../models/transaction_model.dart';
 import '../models/payment_method_model.dart';
 import '../models/user_address_model.dart';
+import '../models/app_event_model.dart';
+import '../theme/app_theme.dart';
 import 'supabase_service.dart';
-import 'app_localization.dart';
 
 final List<TableModel> seedDefaultTables = List.generate(20, (index) {
   final num = (index + 1).toString().padLeft(2, '0');
@@ -155,6 +156,26 @@ class DatabaseService extends ChangeNotifier {
   int _memberDiscountPercent = 10;
   int get memberDiscountPercent => _memberDiscountPercent;
 
+  // Sistem Event Dinamis (Tema, Logo, Banner Dashboard, Diskon Event)
+  List<AppEventModel> _appEvents = AppEventModel.defaultPresets();
+  List<AppEventModel> get appEvents => List.unmodifiable(_appEvents);
+
+  AppEventModel? get activeEvent {
+    final manual = _appEvents.where((e) => e.isActive && e.id != 'default').firstOrNull;
+    if (manual != null) return manual;
+    final scheduled = _appEvents.where((e) => e.id != 'default' && e.isCurrentlyActive()).firstOrNull;
+    return scheduled;
+  }
+
+  Color get activePrimaryColor => activeEvent?.primaryColor ?? AppTheme.orangePrimary;
+  Color get activeAccentColor => activeEvent?.accentColor ?? AppTheme.orangeHover;
+
+  int calculateEventDiscount(int subtotal) {
+    final ev = activeEvent;
+    if (ev == null) return 0;
+    return ev.calculateDiscount(subtotal);
+  }
+
   Timer? _fastOrderSyncTimer;
   Timer? _backgroundFullSyncTimer;
   bool _isSyncing = false;
@@ -295,6 +316,8 @@ class DatabaseService extends ChangeNotifier {
         await prefs.setInt('member_discount_percent', _memberDiscountPercent);
         notifyListeners();
       }
+
+      await refreshAppEvents();
     } catch (_) {}
   }
 
@@ -415,6 +438,9 @@ class DatabaseService extends ChangeNotifier {
           await prefs.setInt('member_discount_percent', _memberDiscountPercent);
         }
 
+        // 9. Sinkronisasi Event Tema & Diskon Event
+        await refreshAppEvents();
+
         _ensureDefaultDanaSandbox();
       } else {
         _ensureDefaultDanaSandbox();
@@ -512,6 +538,17 @@ class DatabaseService extends ChangeNotifier {
             .toList();
         _userAddresses.clear();
         _userAddresses.addAll(list);
+      }
+
+      // 6. Restore App Events from local cache
+      final eventsJson = prefs.getString('saved_app_events');
+      if (eventsJson != null && eventsJson.isNotEmpty) {
+        final list = (jsonDecode(eventsJson) as List)
+            .map((e) => AppEventModel.fromMap(e as Map<String, dynamic>))
+            .toList();
+        if (list.isNotEmpty) {
+          _appEvents = list;
+        }
       }
 
       // 7. Restore App Preferences
@@ -1257,6 +1294,57 @@ class DatabaseService extends ChangeNotifier {
     }
   }
 
+  Future<void> _saveAppEventsLocal() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final encoded = jsonEncode(_appEvents.map((e) => e.toMap()).toList());
+      await prefs.setString('saved_app_events', encoded);
+    } catch (e) {
+      debugPrint('[DatabaseService] _saveAppEventsLocal error: $e');
+    }
+  }
+
+  Future<void> refreshAppEvents() async {
+    if (!_isSupabaseConnected) return;
+    try {
+      final cloudEvents = await _supabase.fetchAppEvents();
+      if (cloudEvents.isNotEmpty) {
+        _appEvents = cloudEvents;
+        await _saveAppEventsLocal();
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint('[DatabaseService] refreshAppEvents error: $e');
+    }
+  }
+
+  Future<bool> saveAppEvent(AppEventModel event) async {
+    final idx = _appEvents.indexWhere((e) => e.id == event.id);
+    if (idx != -1) {
+      _appEvents[idx] = event;
+    } else {
+      _appEvents.add(event);
+    }
+    notifyListeners();
+    await _saveAppEventsLocal();
+    if (_isSupabaseConnected) {
+      return await _supabase.saveAppEvent(event);
+    }
+    return true;
+  }
+
+  Future<bool> activateAppEvent(String? eventId) async {
+    _appEvents = _appEvents
+        .map((e) => e.copyWith(isActive: eventId != null && e.id == eventId && eventId != 'default'))
+        .toList();
+    notifyListeners();
+    await _saveAppEventsLocal();
+    if (_isSupabaseConnected) {
+      return await _supabase.setActiveAppEvent(eventId);
+    }
+    return true;
+  }
+
   // --- ENTRI REFERENSI MENU / MASAKAN (Admin) ---
   void addMenu(
     String nama,
@@ -1535,7 +1623,16 @@ class DatabaseService extends ChangeNotifier {
     required List<OrderItemModel> items,
     int diskonMember = 0,
     String? metodePembayaran,
+    bool applyEventDiscount = true,
   }) {
+    final subtotal = items.fold<int>(0, (sum, item) => sum + item.subtotal);
+    final ev = activeEvent;
+    final eventDiscount = applyEventDiscount ? calculateEventDiscount(subtotal) : 0;
+    final totalDiskon = (diskonMember + eventDiscount).clamp(0, subtotal);
+    final finalKeterangan = (eventDiscount > 0 && ev != null && !keterangan.contains(ev.name))
+        ? '$keterangan • Promo ${ev.name}'
+        : keterangan;
+
     final newId =
         (_orders
             .map((o) => o.idOrder)
@@ -1548,10 +1645,10 @@ class DatabaseService extends ChangeNotifier {
       tanggal: DateTime.now(),
       idUser: _currentUser?.idUser ?? 5,
       namaUser: _currentUser?.namaUser ?? 'Pelanggan',
-      keterangan: keterangan,
+      keterangan: finalKeterangan,
       status: OrderStatus.menunggu,
       items: items,
-      diskonMember: diskonMember,
+      diskonMember: totalDiskon,
       metodePembayaran: metodePembayaran,
     );
     _orders.insert(0, order);
