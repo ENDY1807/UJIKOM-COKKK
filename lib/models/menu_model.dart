@@ -159,88 +159,100 @@ class MenuModel {
   static String defaultImageForMenu(String name, MenuCategory cat) {
     final n = name.toLowerCase();
     if (n.contains('bebek')) {
-      return 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/bebek_goreng.jpg';
     }
     if (n.contains('alpukat')) {
       return 'assets/images/alpukat_kocok.png';
     }
     if (n.contains('rendang')) {
-      return 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/rendang.jpg';
     }
-    if (n.contains('betutu') || n.contains('taliwang') || n.contains('ayam')) {
-      return 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&auto=format&fit=crop&q=80';
+    if (n.contains('betutu')) {
+      return 'assets/images/menus/ayam_betutu.jpg';
+    }
+    if (n.contains('taliwang') || n.contains('ayam')) {
+      return 'assets/images/menus/ayam_taliwang.jpg';
     }
     if (n.contains('liwet')) {
-      return 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/nasi_liwet.jpg';
     }
     if (n.contains('rawon')) {
-      return 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/rawon.jpg';
     }
     if (n.contains('gudeg')) {
-      return 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/gudeg.jpg';
     }
     if (n.contains('sate')) {
-      return 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/sate_ayam.jpg';
     }
     if (n.contains('soto')) {
-      return 'https://images.unsplash.com/photo-1547592180-85f173990554?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/soto_banjar.jpg';
     }
     if (n.contains('pempek')) {
-      return 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/pempek.jpg';
     }
     if (n.contains('gado')) {
-      return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/gado_gado.jpg';
     }
     if (n.contains('nasi goreng')) {
-      return 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/nasi_goreng.jpg';
     }
     if (n.contains('mie')) {
-      return 'https://images.unsplash.com/photo-1612927601601-6638404737ce?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/mie_goreng.jpg';
     }
     if (n.contains('bakso')) {
-      return 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/bakso.jpg';
     }
     if (n.contains('cendol')) {
-      return 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/es_cendol.jpg';
     }
     if (n.contains('teler')) {
-      return 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/es_teler.jpg';
     }
     if (n.contains('jahe') || n.contains('wedang')) {
-      return 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/wedang_jahe.jpg';
     }
-    if (n.contains('teh') || n.contains('tarik')) {
-      return 'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600&auto=format&fit=crop&q=80';
+    if (n.contains('kuwut')) {
+      return 'assets/images/menus/es_kuwut.jpg';
+    }
+    if (n.contains('teh')) {
+      return 'assets/images/menus/es_teh.jpg';
+    }
+    if (n.contains('kopi susu') || n.contains('gula aren')) {
+      return 'assets/images/menus/es_kopi_susu.jpg';
     }
     if (n.contains('kopi')) {
-      return 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/kopi_tubruk.jpg';
     }
-    if (n.contains('kelapa') || n.contains('kuwut')) {
-      return 'https://images.unsplash.com/photo-1556881286-fc6915169721?w=600&auto=format&fit=crop&q=80';
+    if (n.contains('kelapa')) {
+      return 'assets/images/menus/es_kelapa_muda.jpg';
     }
     if (n.contains('pisang')) {
-      return 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/pisang_goreng.jpg';
     }
     if (n.contains('tahu')) {
-      return 'https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/tahu_gejrot.jpg';
     }
     if (n.contains('tempe')) {
-      return 'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/tempe_mendoan.jpg';
     }
     if (n.contains('kerupuk')) {
-      return 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80';
+      return 'assets/images/menus/kerupuk_udang.jpg';
+    }
+    if (n.contains('rantang') || n.contains('tumpeng')) {
+      return 'assets/images/menus/paket_tumpeng.jpg';
     }
 
     switch (cat) {
       case MenuCategory.minuman:
-        return 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&auto=format&fit=crop&q=80';
+        return 'assets/images/menus/es_teh.jpg';
       case MenuCategory.paket:
-        return 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=600&auto=format&fit=crop&q=80';
+        return 'assets/images/menus/paket_nasi_campur.jpg';
       case MenuCategory.addon:
-        return 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80';
+        return 'assets/images/menus/tempe_mendoan.jpg';
       case MenuCategory.makanan:
       case MenuCategory.semua:
-        return 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80';
+        return 'assets/images/menus/rendang.jpg';
     }
   }
 
@@ -248,7 +260,7 @@ class MenuModel {
     final cat = MenuCategory.fromString(map['kategori']?.toString() ?? 'Makanan');
     final nama = map['nama_masakan'] ?? '';
     var img = (map['gambar_url']?.toString() ?? '').trim();
-    if (img.isEmpty) {
+    if (img.isEmpty || img.contains('images.unsplash.com')) {
       img = defaultImageForMenu(nama, cat);
     }
 

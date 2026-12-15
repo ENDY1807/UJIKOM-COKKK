@@ -2278,7 +2278,7 @@ class DatabaseService extends ChangeNotifier {
     return true;
   }
 
-  // ── Menu Bawaan Otentik Nusantara (Foto Nyata dari Google & Fotografer Kuliner) ──
+  // ── Menu Bawaan Otentik Nusantara (Foto Asli Hidangan Nusantara) ──
   static List<MenuModel> get seedDefaultMenus => [
     MenuModel(
       idMasakan: 1,
@@ -2288,8 +2288,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Daging sapi pilihan dimasak perlahan dengan santan dan rempah khas Minangkabau selama 8 jam.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/rendang.jpg',
     ),
     MenuModel(
       idMasakan: 2,
@@ -2299,8 +2298,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Ayam utuh dibumbui base genep khas Bali dibungkus daun pisang lalu dipanggang dengan aroma rempah harum.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/ayam_betutu.jpg',
     ),
     MenuModel(
       idMasakan: 3,
@@ -2310,8 +2308,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Nasi gurih masak santan disajikan dengan suwiran ayam opor, sayur labu siam pedas, areh santan kental, dan telur pindang.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/nasi_liwet.jpg',
     ),
     MenuModel(
       idMasakan: 4,
@@ -2321,8 +2318,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Sup daging sapi berkuah hitam pekat dari kluwek istimewa Jawa Timur, disajikan bersama sambal terasi dan kecambah pendek.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/rawon.jpg',
     ),
     MenuModel(
       idMasakan: 5,
@@ -2332,8 +2328,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Nangka muda manis gurih khas Jogja dengan krecek pedas, ayam kampung bacem lembut, dan sambal goreng tempe.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/gudeg.jpg',
     ),
     MenuModel(
       idMasakan: 6,
@@ -2343,8 +2338,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           '10 tusuk sate ayam empuk dipanggang arang batok, dilumuri bumbu kacang gurih pekat dan irisan bawang merah.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/sate_ayam.jpg',
     ),
     MenuModel(
       idMasakan: 7,
@@ -2354,8 +2348,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Soto ayam berkuah rempah harum kayu manis dan pala, disajikan bersama perkedel kentang renyah dan ketupat.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1547592180-85f173990554?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/soto_banjar.jpg',
     ),
     MenuModel(
       idMasakan: 8,
@@ -2365,8 +2358,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Olahan ikan tenggiri segar dengan isian telur utuh, digoreng garing di luar lembut di dalam, disiram kuah cuko pedas asam manis.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/pempek.jpg',
     ),
     MenuModel(
       idMasakan: 9,
@@ -2376,8 +2368,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Ayam muda bakar bumbu pedas meresap khas Sasak Lombok dengan aroma terasi bakar dan jeruk limau segar.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/ayam_taliwang.jpg',
     ),
     MenuModel(
       idMasakan: 10,
@@ -2387,8 +2378,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Bebek ungkep gurih digoreng renyah bertabur kremesan bumbu bebek dan sambal pencit mangga muda segar khas Bangkalan.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/bebek_goreng.jpg',
     ),
     MenuModel(
       idMasakan: 11,
@@ -2398,8 +2388,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Sayuran rebus segar, tahu tempe goreng, telur rebus, disiram saus kacang gurih dan kerupuk emping melinjo.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/gado_gado.jpg',
     ),
     MenuModel(
       idMasakan: 12,
@@ -2409,8 +2398,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Nasi goreng harum bawang merah dengan suwiran ayam, telur ceplok mata sapi, acar segar, dan kerupuk udang.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/nasi_goreng.jpg',
     ),
     MenuModel(
       idMasakan: 13,
@@ -2419,9 +2407,8 @@ class DatabaseService extends ChangeNotifier {
       harga: 22000,
       status: MenuStatus.tersedia,
       deskripsi:
-          'Cendol pandan suji kenyal dengan santan kelapa murni, gula aren alami Melaka, dan topping daging durian asli.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80',
+          'Cendol pandan suji kenyal dengan santan kelapa murni, gula aren alami, dan topping daging durian asli.',
+      gambarUrl: 'assets/images/menus/es_cendol.jpg',
     ),
     MenuModel(
       idMasakan: 14,
@@ -2431,8 +2418,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Paduan alpukat mentega, kelapa muda serut, nangka manis wangi, selasih, susu kental manis, dan es serut dingin.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/es_teler.jpg',
     ),
     MenuModel(
       idMasakan: 15,
@@ -2442,8 +2428,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Rebusan jahe merah bakar, batang serai wangi, kayu manis, dan gula aren berkhasiat menghangatkan tubuh.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/wedang_jahe.jpg',
     ),
     MenuModel(
       idMasakan: 16,
@@ -2453,19 +2438,17 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Kelapa muda serut segar dipadukan dengan melon manis, biji selasih, dan perasan jeruk nipis dingin menyegarkan.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/es_kuwut.jpg',
     ),
     MenuModel(
       idMasakan: 17,
-      namaMasakan: 'Teh Tarik Melayu Rempah',
+      namaMasakan: 'Es Teh Manis Kampul Solo',
       kategori: MenuCategory.minuman,
-      harga: 14000,
+      harga: 12000,
       status: MenuStatus.tersedia,
       deskripsi:
-          'Seduhan teh hitam wangi yang ditarik hingga berbusa lembut bersama susu kental manis dengan sentuhan kapulaga.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600&auto=format&fit=crop&q=80',
+          'Seduhan teh melati khas Solo yang harum sepet-legi dengan irisan jeruk nipis segar dan es batu dingin.',
+      gambarUrl: 'assets/images/menus/es_teh.jpg',
     ),
     MenuModel(
       idMasakan: 18,
@@ -2485,19 +2468,17 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Kopi robusta-arabika Gayo single origin diseduh tradisional dengan aroma khas tanah tinggi Aceh.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/kopi_tubruk.jpg',
     ),
     MenuModel(
       idMasakan: 20,
-      namaMasakan: 'Paket Rantang Berempat Rasantara',
+      namaMasakan: 'Paket Tumpeng Rantang Berempat',
       kategori: MenuCategory.paket,
       harga: 155000,
       status: MenuStatus.tersedia,
       deskripsi:
           'Paket hemat untuk 4 orang: 2 Rendang Daging, 2 Ayam Betutu, 4 Nasi Liwet Solo, Sayur Krecek, dan 4 Es Teh Manis.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/paket_tumpeng.jpg',
     ),
     MenuModel(
       idMasakan: 21,
@@ -2507,19 +2488,17 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Paket hemat 2 orang: 1 Rendang Minang, 1 Ayam Betutu, 2 Nasi Putih Wangi, 2 Es Cendol Rasantara.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/paket_nasi_campur.jpg',
     ),
     MenuModel(
       idMasakan: 22,
-      namaMasakan: 'Paket Sarapan Solo Nasi Liwet + Teh',
+      namaMasakan: 'Paket Sarapan Solo Nasi Liwet + Es Teh',
       kategori: MenuCategory.paket,
       harga: 42000,
       status: MenuStatus.tersedia,
       deskripsi:
-          '1 Porsi Nasi Liwet Komplit Solo lengkap dengan suwiran ayam opor + 5 cangkir Teh Tarik Hangat.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&auto=format&fit=crop&q=80',
+          '1 Porsi Nasi Liwet Komplit Solo lengkap dengan suwiran ayam opor + 1 gelas Es Teh Manis Kampul Solo.',
+      gambarUrl: 'assets/images/menus/nasi_liwet.jpg',
     ),
     MenuModel(
       idMasakan: 23,
@@ -2529,8 +2508,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Mie kuning kenyal dimasak dengan bumbu kecap manis gurih, suwiran ayam, kubis, sawi hijau, dan taburan bawang goreng renyah.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1612927601601-6638404737ce?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/mie_goreng.jpg',
     ),
     MenuModel(
       idMasakan: 24,
@@ -2540,8 +2518,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Semangkuk bakso urat sapi kenyal dengan tahu bakso lembut, siomay kukus, pangsit goreng renyah, dan kuah kaldu sapi sumsum bening gurih.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/bakso.jpg',
     ),
     MenuModel(
       idMasakan: 25,
@@ -2550,9 +2527,8 @@ class DatabaseService extends ChangeNotifier {
       harga: 18000,
       status: MenuStatus.tersedia,
       deskripsi:
-          'Espresso biji kopi lokal berpadu dengan susu creamy segar dan manis gurih alami sirup gula aren murni.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&auto=format&fit=crop&q=80',
+          'Kopi lokal Nusantara berpadu dengan susu creamy segar dan manis gurih alami sirup gula aren murni.',
+      gambarUrl: 'assets/images/menus/es_kopi_susu.jpg',
     ),
     MenuModel(
       idMasakan: 26,
@@ -2562,19 +2538,17 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Daging kelapa muda lembut bersama air kelapa murni dingin dengan perasan jeruk nipis segar alami.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1556881286-fc6915169721?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/es_kelapa_muda.jpg',
     ),
     MenuModel(
       idMasakan: 27,
-      namaMasakan: 'Pisang Goreng Crispy Keju',
+      namaMasakan: 'Pisang Goreng Madu Nusantara',
       kategori: MenuCategory.addon,
       harga: 18000,
       status: MenuStatus.tersedia,
       deskripsi:
-          'Pisang raja manis digoreng dengan tepung krispi keemasan, ditaburi keju cheddar parut dan susu kental manis cokelat.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80',
+          'Pisang raja manis digoreng dengan balutan tepung renyah keemasan dan siraman madu hutan Nusantara.',
+      gambarUrl: 'assets/images/menus/pisang_goreng.jpg',
     ),
     MenuModel(
       idMasakan: 28,
@@ -2584,8 +2558,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Tahu pong goreng empuk disiram kuah asam manis pedas gula merah, cabai rawit ulek segar, dan bawang merah aromatik.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/tahu_gejrot.jpg',
     ),
     MenuModel(
       idMasakan: 29,
@@ -2595,8 +2568,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Tempe kedelai tipis dibalut adonan tepung gurih daun bawang, digoreng setengah matang disajikan dengan sambal kecap rawit pedas.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/tempe_mendoan.jpg',
     ),
     MenuModel(
       idMasakan: 30,
@@ -2606,8 +2578,7 @@ class DatabaseService extends ChangeNotifier {
       status: MenuStatus.tersedia,
       deskripsi:
           'Kerupuk udang kualitas istimewa yang digoreng garing renyah sempurna, pendamping nikmat setiap hidangan Nusantara.',
-      gambarUrl:
-          'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80',
+      gambarUrl: 'assets/images/menus/kerupuk_udang.jpg',
     ),
   ];
 }
