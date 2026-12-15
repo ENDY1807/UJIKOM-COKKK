@@ -7,7 +7,7 @@ import '../../widgets/app_update_dialog.dart';
 class EventManagementScreen extends StatefulWidget {
   final dynamic db;
 
-  const EventManagementScreen({super.key, required this.db});
+  const EventManagementScreen({super.key, this.db});
 
   @override
   State<EventManagementScreen> createState() => _EventManagementScreenState();
@@ -100,6 +100,9 @@ class _EventManagementScreenState extends State<EventManagementScreen> {
 
     return Scaffold(
       backgroundColor: context.surfaceBg,
+      appBar: AppBar(
+        title: Text(context.t('Versi & Pembaruan', 'Version & Updates')),
+      ),
       body: RefreshIndicator(
         onRefresh: () => _checkForUpdate(),
         child: ListView(

@@ -14,7 +14,6 @@ import 'users/user_management_screen.dart';
 import 'subscription/subscription_screen.dart';
 import 'profile/profile_screen.dart';
 import 'profile/settings_screen.dart';
-import 'events/event_management_screen.dart';
 
 class NavDestinationItem {
   final String label;
@@ -287,12 +286,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       label: context.t('Berlangganan', 'Subscriptions'),
       icon: Icons.card_membership_rounded,
       screen: SubscriptionScreen(db: widget.db),
-    ));
-
-    list.add(NavDestinationItem(
-      label: context.t('Update Aplikasi', 'App Update'),
-      icon: Icons.system_update_rounded,
-      screen: EventManagementScreen(db: widget.db),
     ));
 
     list.add(NavDestinationItem(

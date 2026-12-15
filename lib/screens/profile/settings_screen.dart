@@ -7,7 +7,9 @@ import '../../models/user_model.dart';
 import '../../services/database_service.dart';
 import '../../widgets/app_loading_animation.dart';
 import '../../theme/app_theme.dart';
+import '../../services/app_update_service.dart';
 import '../../services/audio_notification_service.dart';
+import '../events/event_management_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final DatabaseService db;
@@ -38,6 +40,9 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
   String _themeMode = 'system';
   String _language = 'id';
   Uint8List? _customImageBytes;
+  String _appVersionName = '1.0.0';
+  int _appVersionCode = 1;
+  bool _hasAppUpdate = false;
 
   static const String csWhatsAppUrl = 'https://wa.me/qr/LXPSUAAWEP7YJ1';
 
@@ -99,6 +104,27 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
         ? widget.db.appThemeMode
         : 'system';
     _language = (widget.db.appLanguage == 'en') ? 'en' : 'id';
+    _loadAppVersionInfo();
+  }
+
+  Future<void> _loadAppVersionInfo() async {
+    try {
+      final ver = await AppUpdateService.getCurrentVersion();
+      if (mounted) {
+        setState(() {
+          _appVersionName = (ver['versionName'] ?? '1.0.0').toString();
+          _appVersionCode = int.tryParse((ver['versionCode'] ?? 1).toString()) ?? 1;
+        });
+      }
+      final res = await AppUpdateService.checkForUpdate();
+      if (mounted) {
+        setState(() {
+          _appVersionName = res.currentVersionName;
+          _appVersionCode = res.currentVersionCode;
+          _hasAppUpdate = res.hasUpdate;
+        });
+      }
+    } catch (_) {}
   }
 
   @override
@@ -618,28 +644,69 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
             title: context.t('Tentang Aplikasi & Bantuan', 'About App & Customer Support'),
             subtitle: context.t('Informasi versi dan kontak langsung layanan pelanggan', 'Version info and direct customer support contact'),
             children: [
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: context.isDarkMode
-                        ? const Color(0xFF7C2D12).withValues(alpha: 0.3)
-                        : const Color(0xFFFFF7ED),
-                    borderRadius: BorderRadius.circular(10),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => EventManagementScreen(db: widget.db),
+                    ),
+                  ).then((_) => _loadAppVersionInfo());
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: context.isDarkMode
+                              ? const Color(0xFF7C2D12).withValues(alpha: 0.3)
+                              : const Color(0xFFFFF7ED),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Icon(Icons.system_update_rounded, color: Color(0xFFEA580C), size: 20),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.t('Version', 'Version'),
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Rasantara v$_appVersionName (Build $_appVersionCode)',
+                              style: TextStyle(fontSize: 11, color: context.textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: (_hasAppUpdate ? const Color(0xFFEA580C) : const Color(0xFF15803D))
+                              .withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          _hasAppUpdate
+                              ? context.t('Update Tersedia', 'Update Available')
+                              : context.t('Terbaru', 'Latest'),
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: _hasAppUpdate ? const Color(0xFFEA580C) : const Color(0xFF15803D),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Icon(Icons.chevron_right_rounded, color: context.textSecondary),
+                    ],
                   ),
-                  child: const Icon(Icons.restaurant_rounded, color: Color(0xFFEA580C), size: 20),
-                ),
-                title: Text('Rasantara Resto & Cafe', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary)),
-                subtitle: Text('Versi 2.4.0 (Official Production)', style: TextStyle(fontSize: 11, color: context.textSecondary)),
-                trailing: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF15803D).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(context.t('Terbaru', 'Latest'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF15803D))),
                 ),
               ),
               Divider(height: 16, color: context.borderSubtle),

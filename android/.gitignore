@@ -7,4 +7,5 @@ GeneratedPluginRegistrant.java
 # Keystore
 key.properties
 **/*.keystore
+!app/debug.keystore
 **/*.jks
