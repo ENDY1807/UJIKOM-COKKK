@@ -1,0 +1,22 @@
+Rasantara adalah aplikasi kasir restoran (Point of Sale / POS) dan sistem operasional restoran terintegrasi berbasis Flutter (multi-platform: Android, Windows, macOS, dan Web) dengan backend Supabase PostgreSQL serta penyimpanan lokal (offline-first cache). Aplikasi ini dirancang untuk mengotomatisasi seluruh alur layanan restoran, mulai dari pemesanan mandiri pelanggan melalui QR meja hingga proses pembayaran di kasir dan laporan keuangan.
+
+1. Hak Akses 5 Peran Pengguna (Role-Based Access Control)
+
+Aplikasi membagi akses fitur secara jelas sesuai peran masing-masing pengguna:
+
+Administrator: Mengelola seluruh sistem, registrasi & manajemen user, master menu dan meja, langganan, laporan, serta transaksi.
+Kasir: Memproses pembayaran transaksi (Tunai & QRIS), memantau riwayat pesanan, mencetak struk, dan melihat laporan.
+Waiter: Mencatat pesanan meja pelanggan, memantau status meja, dan melihat riwayat pesanan.
+Owner: Memantau dashboard metrik bisnis, omzet, grafik analitik penjualan, laporan, serta manajemen langganan.
+Pelanggan: Memesan langsung secara mandiri dengan memindai QR code meja (self-order), memantau status pesanan secara langsung (live order tracker), serta mengelola profil & alamat.
+2. Fitur Utama
+Self-Order QR Meja & Live Order Tracker: Pelanggan memindai QR meja untuk membuka menu sesuai meja tersebut, membuat pesanan, dan memantau progres pesanan dari antrean hingga selesai disajikan.
+Smart POS Kasir & Pembayaran Digital: Mendukung pembayaran tunai (perhitungan kembalian otomatis) dan QRIS dinamis, serta pratinjau dan cetak struk termal.
+Manajemen Menu, Meja & QR Meja: Pengelolaan daftar menu dan ketersediaan meja, termasuk pembuatan stiker QR meja siap cetak (PNG & PDF).
+Dashboard & Laporan Analitik: Ringkasan omzet, jumlah transaksi, grafik penjualan, menu terlaris, serta ekspor laporan ke format PDF dan CSV.
+Autentikasi & Pengaturan Lengkap: Mendukung login username/email maupun Google OAuth, tema Terang/Gelap/Sistem, pilihan bahasa (Indonesia & Inggris), serta pembaruan aplikasi otomatis (in-app update) melalui menu Settings > Version yang terhubung ke GitHub Releases.
+3. Teknologi yang Digunakan
+Frontend: Flutter & Dart (Material 3)
+Backend & Auth: Supabase (PostgreSQL PostgREST & Google OAuth)
+Penyimpanan Lokal: shared_preferences (fallback offline-first)
+Utilitas Tambahan: mobile_scanner & qr_flutter (QR), pdf & printing (struk & laporan PDF), csv (ekspor data), serta CI/CD GitHub Actions untuk build otomatis Android, Windows, dan macOS.
